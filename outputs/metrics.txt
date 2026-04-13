@@ -1,0 +1,71 @@
+=== Linear Regression Project ===
+
+--- Data Inspection ---
+Shape: (545, 13)
+<class 'pandas.DataFrame'>
+RangeIndex: 545 entries, 0 to 544
+Data columns (total 13 columns):
+ #   Column            Non-Null Count  Dtype
+---  ------            --------------  -----
+ 0   price             545 non-null    int64
+ 1   area              545 non-null    int64
+ 2   bedrooms          545 non-null    int64
+ 3   bathrooms         545 non-null    int64
+ 4   stories           545 non-null    int64
+ 5   mainroad          545 non-null    str  
+ 6   guestroom         545 non-null    str  
+ 7   basement          545 non-null    str  
+ 8   hotwaterheating   545 non-null    str  
+ 9   airconditioning   545 non-null    str  
+ 10  parking           545 non-null    int64
+ 11  prefarea          545 non-null    str  
+ 12  furnishingstatus  545 non-null    str  
+dtypes: int64(6), str(7)
+memory usage: 55.5 KB
+
+
+Describe:
+              price          area    bedrooms   bathrooms     stories     parking
+count  5.450000e+02    545.000000  545.000000  545.000000  545.000000  545.000000
+mean   4.766729e+06   5150.541284    2.965138    1.286239    1.805505    0.693578
+std    1.870440e+06   2170.141023    0.738064    0.502470    0.867492    0.861586
+min    1.750000e+06   1650.000000    1.000000    1.000000    1.000000    0.000000
+25%    3.430000e+06   3600.000000    2.000000    1.000000    1.000000    0.000000
+50%    4.340000e+06   4600.000000    3.000000    1.000000    2.000000    0.000000
+75%    5.740000e+06   6360.000000    3.000000    2.000000    2.000000    1.000000
+max    1.330000e+07  16200.000000    6.000000    4.000000    4.000000    3.000000
+
+Total missing values: 0
+
+--- Feature Engineering ---
+Features for Multiple Regression: ['area', 'bedrooms', 'bathrooms', 'stories', 'parking', 'mainroad_yes', 'guestroom_yes', 'basement_yes', 'hotwaterheating_yes', 'airconditioning_yes', 'prefarea_yes', 'furnishingstatus_semi-furnished', 'furnishingstatus_unfurnished']
+Feature for Simple Regression: ['area']
+
+--- Simple Linear Regression ('area' vs 'price') ---
+Intercept: 2512254.26
+Coefficient for 'area': 425.73
+Interpretation: For every 1 unit increase in 'area', the 'price' increases by the coefficient value.
+MAE: 1474748.13
+MSE: 3675286604768.19
+R² Score: 0.2729
+
+--- Multiple Linear Regression ---
+Intercept: 260032.36
+Coefficients:
+  area: 235.97
+  bedrooms: 76778.70
+  bathrooms: 1094444.79
+  stories: 407476.59
+  parking: 224841.91
+  mainroad_yes: 367919.95
+  guestroom_yes: 231610.04
+  basement_yes: 390251.18
+  hotwaterheating_yes: 684649.89
+  airconditioning_yes: 791426.74
+  prefarea_yes: 629890.57
+  furnishingstatus_semi-furnished: -126881.82
+  furnishingstatus_unfurnished: -413645.06
+Interpretation: The coefficients represent the expected change in 'price' for a 1-unit change in the respective feature, holding all other features constant.
+MAE: 970043.40
+MSE: 1754318687330.66
+R² Score: 0.6529
